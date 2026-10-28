@@ -14,6 +14,9 @@ alias x='chmod +x *(om[1])' # this is interesting here
 
 # not essential
 alias init-seamap='claude plugin install seamapping@tronijess-skills --scope project'
+alias update-seamap='claude plugin marketplace update tronijess-skills && claude plugin update seamapping@tronijess-skills'
+alias yak=yx
+alias yaks=yx
 
 ## prompt
 if [[ "$ITERM_PROFILE" == "graceful.dev" ]]; then
