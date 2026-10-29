@@ -38,5 +38,9 @@ See README.md for what each file is.
   The `claude` wrapper links each skill on launch, so a new skill needs only
   its directory here. Don't symlink the whole `skills/` dir — the account
   dirs hold app-synced skills too.
+- Conversation logs (`<account dir>/projects/`) are kept ~forever via
+  `"cleanupPeriodDays": 3650` (default 30 deletes them). Personal's is
+  tracked; work's untracked `settings.json` needs it set by hand on each
+  machine. Don't use `0`.
 - This repo is public. Project-specific auto-mode rules/environment notes go
   in that project's gitignored `.claude/settings.local.json`, not here.

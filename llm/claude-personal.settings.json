@@ -66,5 +66,6 @@
       "**Sensitive remote targets**: None configured. The user has access only to demo environments and low-risk, low-use websites.",
       "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources"
     ]
-  }
+  },
+  "cleanupPeriodDays": 3650
 }
