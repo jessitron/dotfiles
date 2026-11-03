@@ -77,7 +77,7 @@ A usage limit stops every running agent at once. When it resets, SendMessage eac
 Tally writes the index from the agents' `story` and `needs-jess` sections, per "Who reads this" in FORMAT.md.
 
 - **Summary.** Open from her sentence: "You said 'do an away mode run.'" For each yak, what the task was, why it existed, and what came of it, in a few sentences. No yak slugs, and no term she'd have to look up.
-- **What needs you.** Every ask from every page, whole, in the shape FORMAT.md gives, most important first. Tally merges duplicates and adds what spans agents, like leftover worktrees. Nothing goes here that she can't act on from this page alone. If an ask needs another page to make sense, fix the ask.
+- **What needs you.** Every ask from every page, whole, in the shape FORMAT.md gives, most important first. Tally merges duplicates and adds what spans agents, like leftover worktrees. Nothing goes here that she can't act on from this page alone, or that an agent could do. If an ask needs another page to make sense, fix the ask.
 - **Check the claims.** An ask names what she'd run or open. Tally checks it against the repo: does it need a deploy, does that command exist.
 - **Be stingy.** An ask costs her real time. A list of twenty-five guesses asks for nothing she can do. Guesses stay on the pages, and the index links them under "for the record", with "nothing here needs you". The ones she should look at are asks.
 - **Status notes aren't asks.** "The goal was partly unmet" is story; it goes in the summary, in the telling of that yak.
@@ -116,6 +116,7 @@ Fill in the brackets. Keep each prompt self-contained: the agent starts cold.
 - **Guesses are findable.** Every guess is a Guess / Why / If wrong block with a fixed `guess-` id, and the index links them as a record. A design decision an agent makes for Jess goes in the repo's decision record and also on the page as a guess. A guess she should look at is an ask too, and that's how it reaches her.
 - **Asks stand alone.** Every ask to Jess, on a page, in the index, or in a 👩🏽‍🦱 yak, tells its whole story: how it got here, what the choice is, what you recommend, what happens if she does nothing. If she has to open something else to understand it, it isn't done. "Don't know what you're talking about" is a bug in the run.
 - **Public pages get flagged.** Pushing main publishes, so the index lists every change to a page GitHub Pages serves, and Jess can review what went out.
-- **Browser checks become human yaks.** Agents can't share one Chrome, and nobody is there to reconnect it.
+- **Do the checks yourself.** Yak agents can't share one Chrome, so they stay out of it. They write what to check on their page. After the last wave, you run those checks yourself, one at a time, in Chrome and Honeycomb, on a temp copy of a page. Only if Chrome isn't connected, or a check takes a human judgment, does it become a human yak or an ask.
+- **Finish what the run turns up.** A yak the run adds that needs no decision from Jess goes in the next wave, not in her reading. If you'd say "an agent can do this", have one do it, and tell her it's done.
 - **Gotchas feed back.** Each page lists what tripped its agent. Tally adds what a future agent needs to the repo's CLAUDE.md.
 - **Side effects are reported.** Every final report lists what the agent changed outside its worktree, so a revert is possible.

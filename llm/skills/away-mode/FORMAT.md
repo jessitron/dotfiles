@@ -50,6 +50,7 @@ An ask is anything you want from Jess: a decision, a look at something, a job. I
 - Say what she'd do in plain words: what to open, what to click, what to look for, and how long it takes. Leave out "The choice" if there isn't one.
 - Explain every term that isn't in her everyday words. A span name, a function name, or a test file means nothing until you say what it does.
 - Don't ask what you can settle. If she wouldn't care either way, decide, and record a guess.
+- Don't ask for what an agent can do. A check in a browser or in Honeycomb goes in your Result as "for the coordinator to check", with the steps. Asking her to do a machine's job is a bug in the run.
 - A yak for her (👩🏽‍🦱) carries the same content in its context, because she'll meet it later with this page gone. Name the yak in plain words, and put its id last.
 
 ## When to update
