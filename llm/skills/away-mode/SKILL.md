@@ -15,6 +15,8 @@ Everything the run produces for Jess lives in `away/` at the repo root, committe
 - `<agent>.html`: one page per agent, named after the agent. Only that agent edits it while it works, so pages never conflict at merge.
 - `FORMAT.md`: the page format, copied from `FORMAT.md` beside this skill. Every yak agent reads it.
 
+The index and the pages are written for someone who knows one thing: she said "do an away mode run." She's coming back with no idea which yaks ran, she probably didn't write them, and she doesn't know why they existed. Getting her up to speed is the hard part of this job. Everything else the run does can come out right and she still can't review it, or help, unless she gets the story. So the index opens with what happened, then "What needs you": every ask in the run, each one standing alone. Everything else, like guesses, agents, and rules, comes after it as a record.
+
 `away/` is scratch. Jess deletes it once she has reviewed it, so write for her review, not for posterity: no dates in paths, no archive structure. Anything worth keeping goes into commit messages, CLAUDE.md, or yaks, never only into `away/`. Another round adds a "Round N" section to the index and more pages beside it. If an `away/` from an earlier run is still there, ask Jess before replacing it.
 
 ## Agents
@@ -23,7 +25,8 @@ Give every agent a name, an entertaining one, never reused within the directory.
 
 - **Shepherd**: picks the yaks. Read-only in round 1; from round 2 on, it also scaffolds the round's section and pages.
 - **Herald**: builds the round 1 scaffold: index, FORMAT.md, one pre-filled page per agent.
-- **Tally**: closes a round: fills the index's status cells and summary, and turns the pages' Gotchas into fixes in the repo's CLAUDE.md. A round's close and the next round's scaffold can be one Tally run.
+- **Tally**: closes a round: fills the index's status cells, writes its summary, gathers "What needs you", and turns the pages' Gotchas into fixes in the repo's CLAUDE.md. A round's close and the next round's scaffold can be one Tally run.
+- **Stranger**: reads the index cold, before Jess does.
 - Yak agents: one per yak or per small group of yaks that share files.
 
 Launch every agent that writes with `isolation: "worktree"`. Its worktree branches from origin/main, so its first step is `git merge --ff-only main`.
@@ -33,7 +36,7 @@ Launch every agent that writes with `isolation: "worktree"`. Its worktree branch
 1. **Pick (Shepherd).** It reads the repo's CLAUDE.md and task tracker (`yx list --ready`) and picks 3 to 6 yaks agents can finish without Jess. Leave out human jobs (👩🏽‍🦱), anything that pushes, deploys, or releases, and design questions Jess hasn't decided, unless a documented guess covers it. It groups picks into waves with disjoint files, and checks `git worktree list` and wip yaks for another session's live work, so the run avoids those files. It reports: yak IDs, one-line task, files, starting guesses, wave, size. It also lists runners-up and what it rejected, with reasons.
 2. **Scaffold (Herald, or Shepherd from round 2).** It builds the directory, as above. You merge it to main before launching any yak agent, because the agents read their pages from main.
 3. **Run the waves.** Launch a wave's agents in parallel, each with the prompt below. When one reports merged-ready, merge it (below), then `chmod -R u+w <worktree>` (yx makes files read-only) and `git worktree remove` it. Keep the branch. Then fill its page's diff link (below). Launch the next wave when every branch it depends on is merged.
-4. **Close the round (Tally).** Then push-notify Jess: one line saying what landed, the test count, and where to read.
+4. **Close the round (Tally), then the Stranger** (below). Then push-notify Jess: one line saying what landed, the test count, how many things need her, and where to read.
 5. **Another round** when Jess asks, or when she said to keep going.
 
 ## Merging
@@ -69,6 +72,24 @@ Messy history is fine. If the diff-link commits pile up, batch them: fill every 
 
 A usage limit stops every running agent at once. When it resets, SendMessage each stopped agent to continue where it stopped; don't start new ones. A worktree with no commits can be auto-deleted during the pause, so every prompt says: commit early.
 
+## Writing the index
+
+Tally writes the index from the agents' `story` and `needs-jess` sections, per "Who reads this" in FORMAT.md.
+
+- **Summary.** Open from her sentence: "You said 'do an away mode run.'" For each yak, what the task was, why it existed, and what came of it, in a few sentences. No yak slugs, and no term she'd have to look up.
+- **What needs you.** Every ask from every page, whole, in the shape FORMAT.md gives, most important first. Tally merges duplicates and adds what spans agents, like leftover worktrees. Nothing goes here that she can't act on from this page alone. If an ask needs another page to make sense, fix the ask.
+- **Check the claims.** An ask names what she'd run or open. Tally checks it against the repo: does it need a deploy, does that command exist.
+- **Be stingy.** An ask costs her real time. A list of twenty-five guesses asks for nothing she can do. Guesses stay on the pages, and the index links them under "for the record", with "nothing here needs you". The ones she should look at are asks.
+- **Status notes aren't asks.** "The goal was partly unmet" is story; it goes in the summary, in the telling of that yak.
+
+## The Stranger
+
+Before you push-notify Jess, launch a Stranger: a fresh read-only agent, not a fork, with no agent reports and no account of the run. Its prompt is this:
+
+> You are coming back to your computer. The last thing you said to your agent was "do an away mode run." You know nothing about what's in the project's task list, and you didn't write the tasks. Read `away/index.html`, and nothing else. For each item under "What needs you", write down: what happened, why it matters, what you're being asked to do, and what happens for each answer. Quote every word or sentence that left you guessing. Report what you could not answer.
+
+If it couldn't answer something, or it quotes a term that needs explaining, send that to Tally to fix, then run a new Stranger. Stop after two fix rounds, and tell Jess what's still unclear.
+
 ## The yak agent prompt
 
 Fill in the brackets. Keep each prompt self-contained: the agent starts cold.
@@ -85,12 +106,15 @@ Fill in the brackets. Keep each prompt self-contained: the agent starts cold.
 >
 > Your yaks: [IDs, one-line task, files, starting guesses]. Other agents in parallel: [name: files, for each]. Keep out of their files. [Any decision Jess said, e.g. "Jess said keep them for now: measure only."]
 >
-> When something is ambiguous, guess, and record it in the Guesses format. Final report (under 200 words): branch name, commits, test counts, guesses, and side effects outside your worktree (list yx changes).
+> Jess comes to your page knowing only that she said "do an away mode run"; read "Who reads this" in FORMAT.md. Your page's `story` and any `needs-jess` asks are the most important thing you write: you hold context nobody else will, and it's gone when you finish. Read your yak's whole history and the commits behind it, so you can say where the task came from and why.
+>
+> When something is ambiguous, guess, and record it in the Guesses format. If it's one Jess would care about, write an ask too. Final report (under 200 words): branch name, commits, test counts, what you asked of Jess, and side effects outside your worktree (list yx changes).
 
 ## Rules that hold the run together
 
 - **Jess's word beats a pick.** If a yak's history holds a decision of hers ("keep them for now"), narrow the agent's task to fit it, and say so in the notes.
-- **Guesses are findable.** Every guess is a Guess / Why / If wrong block with a fixed `guess-` id. Tally links every one from the round's "Read first" list. A design decision an agent makes for Jess goes in the repo's decision record and also on the page as a guess.
+- **Guesses are findable.** Every guess is a Guess / Why / If wrong block with a fixed `guess-` id, and the index links them as a record. A design decision an agent makes for Jess goes in the repo's decision record and also on the page as a guess. A guess she should look at is an ask too, and that's how it reaches her.
+- **Asks stand alone.** Every ask to Jess, on a page, in the index, or in a 👩🏽‍🦱 yak, tells its whole story: how it got here, what the choice is, what you recommend, what happens if she does nothing. If she has to open something else to understand it, it isn't done. "Don't know what you're talking about" is a bug in the run.
 - **Public pages get flagged.** Pushing main publishes, so the index lists every change to a page GitHub Pages serves, and Jess can review what went out.
 - **Browser checks become human yaks.** Agents can't share one Chrome, and nobody is there to reconnect it.
 - **Gotchas feed back.** Each page lists what tripped its agent. Tally adds what a future agent needs to the repo's CLAUDE.md.
