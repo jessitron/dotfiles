@@ -90,6 +90,9 @@ FILENAME=$(basename "$VIDEO_FILE")
 FILE_EXTENSION="${FILENAME##*.}"
 FILE_BASE="${FILENAME%.*}"
 
+# Create output directory (before ffmpeg writes into it)
+mkdir -p "$OUTPUT_DIR"
+
 # Extract audio from video
 AUDIO_FILE="${OUTPUT_DIR}/${FILE_BASE}.wav"
 AUDIO_FILENAME="${FILE_BASE}.wav"
@@ -108,9 +111,6 @@ fi
 # Sanitize job name - replace spaces and special chars with underscores
 # No timestamp so we can reuse the same job name for the same file
 JOB_NAME="transcribe-$(echo "${FILE_BASE}" | sed 's/[^a-zA-Z0-9._-]/_/g')"
-
-# Create output directory
-mkdir -p "$OUTPUT_DIR"
 
 # Check if audio file already exists on S3
 log_info "Checking if audio file already exists on S3..."
