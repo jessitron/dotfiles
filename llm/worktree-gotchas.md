@@ -17,3 +17,4 @@ Read this when a session runs in a git worktree, or starts subagents from one. T
 
 - `$CLAUDE_JOB_DIR` is empty in a subagent, so `$CLAUDE_JOB_DIR/tmp` is `/tmp`'s root there. Use `/tmp/<your-name>` instead.
 - A subagent inherits the session's worktree pin, so it can't EnterWorktree into a sibling worktree you made with `git worktree add`. Launch it with `isolation: "worktree"` instead. That worktree branches from origin/main, not your branch, so the agent's first step is `git merge --ff-only <your-branch>`.
+- A subagent that pushes from a temp worktree must not then move the shared checkout's `main` with `git reset` (even `--keep`), `update-ref`, or `branch -f`: it drops local commits that aren't pushed yet and reverts files silently. Check `git merge-base --is-ancestor main <target>` first; if a fast-forward isn't possible, leave the commit local and report `unpushed: <sha>`.
