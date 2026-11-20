@@ -101,7 +101,7 @@ If the work didn't land, the card says so in "What changed": what was tried, wha
 Every card gets a picture. Jess loves the trumpet at the end of a task; this is that, per card. Pick the first that fits:
 
 1. **A screenshot**, when the change shows on screen. Jess sees the new thing itself.
-2. **A Honeycomb picture**, when the change shows in telemetry: the query result image of the span or attribute that's new.
+2. **A Honeycomb picture**, when the change shows in telemetry: the query's result image (`query_result_image` from `run_query`), wrapped in a link to the query itself (`query_url`), so a click opens it in Honeycomb.
 3. **A drawing**, when neither fits: a small inline SVG or an ASCII picture in a `<pre>`, about what the change did (two test runs side by side on different ports; a 502 turning into a 400). If nothing more apt comes, a trumpet for success.
 
 The Explainer draws the drawings. Screenshots and Honeycomb pictures need Chrome or the Honeycomb MCP, which only you use, so the Explainer writes `<figure>PICTURE: what to capture, and the steps</figure>` and you take it. Save images in `away/img/<agent>.png` and link them relatively. If Chrome isn't connected, tell Jess; don't swap in a drawing to get around it.

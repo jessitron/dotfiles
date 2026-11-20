@@ -66,4 +66,4 @@ If the repo has rules for HTML files it serves or formats, follow them on your p
 
 ## Writing
 
-Plain, direct sentences. No adverbs. Name files and yak IDs in `<code>`. No JS, and no external links except the diff link; relative links to the other pages here are fine.
+Plain, direct sentences. No adverbs. Name files and yak IDs in `<code>`. No JS, and no external links except the diff link and Honeycomb queries; relative links to the other pages here are fine.
