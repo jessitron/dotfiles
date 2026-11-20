@@ -106,6 +106,8 @@ After an agent merges, launch a fresh Explainer for it (not a fork). Give it: th
 >
 > [the card shape]
 >
+> Before you report, check each fact on the card (a port, a status code, a count, who filed it) against the diff or the yak. A plain sentence that's wrong is worse than a vague one.
+>
 > If you couldn't tell why the task existed, or what it changed for anyone, don't make it up. Write "UNCLEAR:" and what you couldn't tell, in your final report.
 >
 > Report: the card, and any UNCLEAR.
