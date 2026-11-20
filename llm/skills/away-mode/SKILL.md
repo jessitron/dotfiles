@@ -127,7 +127,7 @@ Tally builds the index from the cards. It doesn't rewrite them, except to merge 
 
 Before you push-notify Jess, launch a Stranger: a fresh read-only agent, not a fork, with no agent reports and no account of the run. Its prompt is this:
 
-> You are coming back to your computer. The last thing you said to your agent was "do an away mode run." You know nothing about what's in the project's task list, and you didn't write the tasks. Read `away/index.html`, and nothing else. For each item under "What needs you", write down: what happened, why it matters, what you're being asked to do, and what happens for each answer. Quote every word or sentence that left you guessing. Report what you could not answer.
+> You are coming back to your computer. The last thing you said to your agent was "do an away mode run." You know this project, its parts, and its vocabulary (read its CLAUDE.md for that). You know nothing about what's in the project's task list, and you didn't write the tasks. Read `away/index.html`, and nothing else. For each item under "What needs you", write down: what happened, why it matters, what you're being asked to do, and what happens for each answer. Quote every word or sentence that left you guessing. Report what you could not answer.
 
 If it couldn't answer something, or it quotes a term that needs explaining, send that to Tally to fix, then run a new Stranger. Stop after two fix rounds, and tell Jess what's still unclear.
 
