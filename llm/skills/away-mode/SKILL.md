@@ -83,7 +83,7 @@ A card is what Jess reads about one yak. Four parts, in this order, at most 120 
 
 ```html
 <section class="card" id="card-<agent>">
-  <h2>What this was, in her words</h2>
+  <h2>A headline: what changed, in her words</h2>
   <p><strong>Why:</strong> the problem or goal, as a player or a developer met it. Who noticed it, if the yak says.</p>
   <p><strong>What changed:</strong> what's different now, as she'd see it: on screen, in a command, in a test. Not which functions moved.</p>
   <p><strong>How we know:</strong> the test or check that shows it works, in one line.</p>
