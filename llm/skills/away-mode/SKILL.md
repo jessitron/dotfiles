@@ -41,8 +41,9 @@ Launch every agent that writes with `isolation: "worktree"`. Its worktree branch
 2. **Scaffold.** Copy `FORMAT.md` into `away/`, and write an `index.html` that holds only a title and a "Round N" heading. Commit it on main before launching any yak agent. Each yak agent creates its own page.
 3. **Run the waves.** Launch a wave's agents in parallel, each with the prompt below. When one reports merged-ready, merge it (below), then `chmod -R u+w <worktree>` (yx makes files read-only) and `git worktree remove` it. Keep the branch. Then fill its page's diff link (below). Launch the next wave when every branch it depends on is merged.
 4. **Explain.** For each merged agent, launch an Explainer (below). Run them in parallel.
-5. **Close the round (Tally), then the Stranger** (below). Then push-notify Jess: one line saying what landed, the test count, how many things need her, and where to read.
-6. **Another round** when Jess asks, or when she said to keep going.
+5. **Clean up worktrees.** Remove every worktree in the repo that is stale: registered with git, no commits that aren't on main (`git -C <w> rev-list --count main..HEAD` is 0), and no uncommitted changes. `chmod -R u+w` and `git worktree unlock` it first, then `git worktree remove`, then `git branch -d` its branch (`-d`, never `-D`, so an unmerged branch survives). Jess wants this every run without asking. Anything that doesn't fit — commits not on main, uncommitted changes, a directory under the worktrees folder git doesn't know — you leave alone, and Tally lists it in the index with what's in it.
+6. **Close the round (Tally), then the Stranger** (below). Then push-notify Jess: one line saying what landed, the test count, how many things need her, and where to read.
+7. **Another round** when Jess asks, or when she said to keep going.
 
 ## Merging
 
