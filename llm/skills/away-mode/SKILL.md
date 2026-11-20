@@ -89,11 +89,22 @@ A card is what Jess reads about one yak. Four parts, in this order, at most 120 
   <p><strong>What changed:</strong> what's different now, as she'd see it: on screen, in a command, in a test. Not which functions moved.</p>
   <p><strong>How we know:</strong> the test or check that shows it works, in one line.</p>
   <p><strong>Needs you:</strong> "Nothing." or one line pointing at its ask below.</p>
+  <figure>the picture (below)</figure>
   <p class="record"><a href="<agent>.html">the record</a> · <a href="...">diff</a></p>
 </section>
 ```
 
 If the work didn't land, the card says so in "What changed": what was tried, what stopped it, and what's left.
+
+### The picture
+
+Every card gets a picture. Jess loves the trumpet at the end of a task; this is that, per card. Pick the first that fits:
+
+1. **A screenshot**, when the change shows on screen. Jess sees the new thing itself.
+2. **A Honeycomb picture**, when the change shows in telemetry: the query result image of the span or attribute that's new.
+3. **A drawing**, when neither fits: a small inline SVG or an ASCII picture in a `<pre>`, about what the change did (two test runs side by side on different ports; a 502 turning into a 400). If nothing more apt comes, a trumpet for success.
+
+The Explainer draws the drawings. Screenshots and Honeycomb pictures need Chrome or the Honeycomb MCP, which only you use, so the Explainer writes `<figure>PICTURE: what to capture, and the steps</figure>` and you take it. Save images in `away/img/<agent>.png` and link them relatively. If Chrome isn't connected, tell Jess; don't swap in a drawing to get around it.
 
 ## The Explainer
 
@@ -106,6 +117,8 @@ After an agent merges, launch a fresh Explainer for it (not a fork). Give it: th
 > Write the card in `away/cards/<agent>.html` in the shape below, at most 120 words. Use words a developer who knows this app, but not this task, would use. No function names, file names, span names, or yak ids unless you explain them in the same sentence. No adverbs.
 >
 > [the card shape]
+>
+> Give the card a picture, per "The picture" in the skill: draw it yourself if it's a drawing; for a screenshot or Honeycomb picture, leave `PICTURE:` and the steps for the coordinator.
 >
 > Before you report, check each fact on the card (a port, a status code, a count, who filed it) against the diff or the yak. A plain sentence that's wrong is worse than a vague one.
 >
