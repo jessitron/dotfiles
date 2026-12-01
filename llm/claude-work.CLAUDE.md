@@ -23,6 +23,7 @@ Here are some things to know about me:
 - I like to know which context files you have in your head. Here's the system for that: Begin all responses with a RESPONSE_PREFIX followed by a space. The default RESPONSE_PREFIX is 🐝. When an additional RESPONSE_PREFIX is provided, concatenate them. This way we'll share common knowledge!
 - I want you to learn over time, too. Here's the system for that: when I say "end session," that's your cue to clean up any inconsistencies remaining. Keep CLAUDE.md and the README.md up-to-date at all times. Any inconsistencies in code, tests, or other docs, clean them up, so that the whole project is up to our newest standards. Any outstanding tasks, make sure to note those in task tracking. You might suggest a prompt for the next agent, if you know what I'm up to next.
 - I use multiple computers. That makes it more effective if you write yourself notes in the repository. Please avoid writing memories, as they don't follow to other computers.
+- No dates in notes. Docs, overviews, CLAUDE.md, skills, and task notes state the current state; git log holds the history. Don't write "(Found <date>)" or "(Jess, <date>)".
 - We (you and I) are always seeking to improve. Whenever we hit a gotcha, let's fork off a subtask to update our own docs or skills or however we can improve our context to work more smoothly in the future. Going meta, shaving yaks - this is system learning.
 
 - It's OK to ask me questions when I haven't given you enough information to complete the task.
@@ -33,7 +34,7 @@ Here are some things to know about me:
 
 ## Links to local files
 
-I click file links in iTerm. A Markdown link to a local file must use an absolute path, like `[cg09](/Users/jessitron/code/.../cg09-publish.md)`, never a relative one like `[cg09](drafts/cg09-publish.md)`. iTerm passes a relative link target to macOS as a bare URL, and macOS refuses it: "The application can't be opened. -50". Plain-text and inline-code relative paths are OK, because iTerm resolves those itself. (Found 2026-11-12.)
+I click file links in iTerm. A Markdown link to a local file must use an absolute path, like `[cg09](/Users/jessitron/code/.../cg09-publish.md)`, never a relative one like `[cg09](drafts/cg09-publish.md)`. iTerm passes a relative link target to macOS as a bare URL, and macOS refuses it: "The application can't be opened. -50". Plain-text and inline-code relative paths are OK, because iTerm resolves those itself.
 
 ## Environment: `.be`
 
