@@ -235,6 +235,9 @@ function 😱() {
 }
 
 claude() {
+    # zsh default options for this function only. Claude Code's shell snapshot
+    # runs with nobareglobqual, which breaks the *(/N) glob below.
+    emulate -L zsh
     if [[ -z "$CLAUDE_CONFIG_DIR" ]]; then
        if [[ "$CLAUDE_USE" =~ "work" ]]; then
           export CLAUDE_CONFIG_DIR="$HOME/.claude-work"
