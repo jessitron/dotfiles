@@ -18,6 +18,14 @@ alias update-seamap='claude plugin marketplace update tronijess-skills && claude
 alias yak=yx
 alias yaks=yx
 
+# typed a question at the prompt and forgot "claude" first? type `hey` to send it to claude
+hey() {
+  local q=$(fc -ln -1 -1)               # zsh puts this `hey` line in history before running it...
+  [[ $q == hey* ]] && q=$(fc -ln -2 -2) # ...so the question is one back
+  echo "→ claude: $q"
+  claude "$q"
+}
+
 ## prompt
 if [[ "$ITERM_PROFILE" == "graceful.dev" ]]; then
   echo "Grow your programming practice"
