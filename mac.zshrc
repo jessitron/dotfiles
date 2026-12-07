@@ -359,13 +359,8 @@ aws-whoami() {
 alias claude-mcp="claude mcp add honeycomb --transport http https://mcp.honeycomb.io/mcp"
 
 eval "$(mise activate zsh)"
-
-# bun completions
-[ -s "/Users/jessitron/.bun/_bun" ] && source "/Users/jessitron/.bun/_bun"
-
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
+# bun comes from mise (global "latest" in ~/.config/mise/config.toml; repos pin their own).
+# Don't reinstall it under ~/.bun: that PATH entry outranks mise and shadows pinned versions.
 
 [[ "$TERM_PROGRAM" == "kiro" ]] && . "$(kiro --locate-shell-integration-path zsh)"
 export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
