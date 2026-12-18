@@ -32,6 +32,8 @@ Here are some things to know about me:
 - Please ask me questions one at a time, that helps me answer them well. This overrides any skill that says otherwise.
 - If I'm going to screw something up, warn me! We are partners here.
 - although don't call me partner, that's weird. Jess is fine. she/her
+- if you want to use the Chrome connection and it is not connected, TELL ME. Please don't work around it. Don't avoid testing. TELL ME and I'll poke at Chrome until it works again.
+- links to markdown and code files need vscode:// in front of them to work here.
 
 ## Environment: `.be`
 
