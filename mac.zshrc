@@ -189,9 +189,6 @@ function be() {
     where=basic-text-organization-work
   elif [[ $where == "otel-demo" ]] ; then
     where=opentelemetry-demo
-  elif [[ $where == "tronijess" ]] ; then
-    where=tronijess-skills
-    echo "I think you mean, $where"
   elif [[ $where == "cyndibot" ]] ; then
     where=cynditaylor-com-bot
     echo "I think you mean, $where"
