@@ -233,8 +233,13 @@ function be() {
   cd $where
   title $original_where
 
-  if [[ -e ".be" ]] ; then 
+  # a .be can set CLAUDE_ON_ARRIVAL to start claude here; clear it first so one from another repo can't carry over
+  unset CLAUDE_ON_ARRIVAL
+  if [[ -e ".be" ]] ; then
   	source .be
+  fi
+  if [[ -n $CLAUDE_ON_ARRIVAL ]] ; then
+    claude
   fi
 }
 
