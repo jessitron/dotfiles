@@ -298,9 +298,16 @@ claude() {
              ln -s "$s" "$CLAUDE_CONFIG_DIR/skills/${s:t}"
        done
     fi
+    # settings that can't go in this public repo (host names) live in settings.private.json, never committed.
+    # autoMode is read only from user settings, managed settings, and --settings, so pass it with --settings;
+    # its autoMode arrays add to the ones in settings.json. Keep it to arrays: single-value keys there would override.
+    local -a private_settings
+    if [[ "$CLAUDE_CONFIG_DIR" =~ ".claude-personal" && -e "$CLAUDE_CONFIG_DIR/settings.private.json" ]]; then
+       private_settings=(--settings "$CLAUDE_CONFIG_DIR/settings.private.json")
+    fi
     echo "Running claude with telemetry sent to the local claude code collector"
     # the parentheses start a subshell, so that I'm not changing env vars in the current shell
-    (source ~/code/jessitron/claude-collector/claude-env.sh && declare -p CLAUDE_CONFIG_DIR  && command claude --enable-auto-mode "$@")
+    (source ~/code/jessitron/claude-collector/claude-env.sh && declare -p CLAUDE_CONFIG_DIR  && command claude --enable-auto-mode "${private_settings[@]}" "$@")
 }
 
 honeycomb-whoami() {
