@@ -375,6 +375,9 @@ eval "$(mise activate zsh)"
 [[ "$TERM_PROGRAM" == "kiro" ]] && . "$(kiro --locate-shell-integration-path zsh)"
 export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
 
+# completions: compinit defines compdef, which the yx completion calls.
+# Without it, every new shell says "command not found: compdef".
+autoload -Uz compinit && compinit
 # yx completion
 source /Users/jessitron/.zsh/completions/yx
 
