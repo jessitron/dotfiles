@@ -6,6 +6,7 @@ PATH="/usr/local/bin:$HOME/.local/bin:/Users/jessitron/.cargo/bin:/opt/homebrew/
 
 # essentials
 alias gs='git status'
+alias xit='exit' 
 alias ll='ls -la'
 alias bp='vi ~/.zshrc; reload'
 alias reload='source ~/.zshrc'
