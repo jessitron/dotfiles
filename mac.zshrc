@@ -237,6 +237,13 @@ function be() {
   	source .be
   fi
   if [[ ${CLAUDE_ON_ARRIVAL:l} == (1|true) ]] ; then
+    # iTerm2 picks the profile (screen color) from the directory that shell integration
+    # reports at each prompt. claude starts before the next prompt, so report it now.
+    if (( $+functions[iterm2_print_state_data] )) ; then
+      iterm2_print_state_data
+    elif [[ $TERM_PROGRAM == "iTerm.app" ]] ; then
+      printf '\e]1337;CurrentDir=%s\a' "$PWD"
+    fi
     claude
   fi
 }
